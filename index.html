@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI-200 Week 1 practice</title>
+<meta name="claude:search" content="Phone-first study app for the foundations week of the Azure AI-200 exam. Read short lessons, answer 100 tap-only questions on Python for C# and JavaScript developers, FastAPI, Azure, Docker, Git and HTTP, review missed ones and tick off computer labs. White page with a green header showing a seven-day path. Also called a quiz app, flashcards or exam prep.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#eef7f1);--soft:light-dark(#4c5a52,#a9bdb1);--mist:light-dark(#eafaf2,#10241a);--line:light-dark(#cfe3d8,#264435);--sig:#00a862;--deep:light-dark(#00703f,#4fdc9c);--bad:light-dark(#b3203a,#ff8c9d);--badbg:light-dark(#fdecef,#35131b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:88px}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,9vw,46px);font-weight:700;letter-spacing:-.02em}h2{font-size:24px}h3{font-size:18px}
+p{margin:0}button{font:inherit;color:inherit;cursor:pointer}a{color:var(--deep)}
+.w{max-width:680px;margin:auto;padding:0 18px}
+:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+pre{font:14px/1.6 "JetBrains Mono",ui-monospace,monospace;background:var(--mist);padding:14px;border-radius:10px;overflow-x:auto;margin:0}
+code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.9em;overflow-wrap:anywhere}
+.go{display:block;width:100%;min-height:52px;border:0;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:600;padding:12px 18px;text-align:center}
+.alt{background:transparent;color:var(--ink);border:2px solid currentColor}.go:disabled{opacity:.35;cursor:default}
+.soft{color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{background:var(--sig);color:#0b0b10;padding:26px 0 28px}.hero .go{background:#0b0b10;color:#fff}.hero .alt{background:transparent;color:#0b0b10}
+.hero p{margin:10px 0 0;max-width:40ch}.hero .go{margin-top:12px}
+.path{display:grid;grid-template-columns:repeat(7,1fr);margin:26px 0 20px;position:relative}
+.path::before{content:"";position:absolute;left:7.14%;right:7.14%;top:20px;height:4px;background:#0b0b10}
+.path button{border:0;background:none;padding:0;display:grid;justify-items:center;gap:6px;font-size:13px;font-weight:600;position:relative;min-height:66px;color:#0b0b10}
+.path i{font-style:normal;width:44px;height:44px;border-radius:50%;border:4px solid #0b0b10;display:grid;place-items:center;font:700 17px "Space Grotesk",sans-serif;color:#0b0b10}
+.path .now i{outline:4px solid #fff}
+section{padding:26px 0}
+.day{display:grid;grid-template-columns:1fr auto;gap:4px 12px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:15px 0}
+.day b{font-weight:600}.day span{color:var(--soft);font-size:14px;font-variant-numeric:tabular-nums}
+.bar{grid-column:1/-1;height:8px;border-radius:4px;background:var(--mist);overflow:hidden}.bar i{display:block;height:100%;background:var(--sig)}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:2}
+nav a{flex:1;max-width:220px;text-align:center;padding:16px 0;min-height:56px;text-decoration:none;color:var(--soft);font-weight:600}
+nav a[aria-current]{color:var(--ink);box-shadow:inset 0 4px var(--sig)}
+.top{display:flex;align-items:center;gap:12px;padding:12px 0}.top button{border:0;background:none;min-height:44px;padding:0 8px 0 0;font-weight:600}.top .bar{flex:1}.top span{font-size:14px;color:var(--soft)}
+.stack2{display:grid;gap:12px}.stack2>pre+p{margin-top:2px}
+.kind{color:var(--deep);font-size:14px;font-weight:600}.ask{font:500 20px/1.35 "Space Grotesk",sans-serif}
+.op{display:block;width:100%;min-height:52px;text-align:left;border:2px solid var(--line);border-radius:12px;background:var(--bg);padding:12px 14px;overflow-wrap:anywhere}
+.op.m{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;white-space:pre-wrap}
+.op:disabled{color:inherit;cursor:default}.op.y{border-color:var(--sig);background:var(--mist)}.op.n{border-color:var(--bad);background:var(--badbg)}
+.lines{background:var(--mist);border-radius:10px;overflow-x:auto;padding:6px}
+.lines button{display:block;min-width:100%;width:max-content;min-height:44px;text-align:left;border:2px solid transparent;border-radius:8px;background:none;padding:6px 10px;font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;white-space:pre}
+.lines button:disabled{color:inherit}.lines .y{border-color:var(--sig);background:var(--bg)}.lines .n{border-color:var(--bad);background:var(--badbg)}
+.slot{border:2px dashed var(--line);border-radius:12px;padding:8px;display:grid;gap:6px;min-height:64px}.slot:empty::before{content:"Tap the steps below in order";color:var(--soft);padding:10px}
+.fb{border-radius:12px;padding:16px;background:var(--mist);display:grid;gap:8px}.fb.no{background:var(--badbg)}.fb b{font:700 18px "Space Grotesk",sans-serif}
+.big{font:700 clamp(56px,20vw,88px)/1 "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}
+.lab{border-bottom:1px solid var(--line);padding:16px 0;display:grid;gap:10px}.lab label{display:flex;gap:12px;align-items:flex-start;font-weight:600;min-height:44px}
+input[type=checkbox]{width:26px;height:26px;flex:none;accent-color:var(--sig);margin:0}
+.cp{position:relative}.cp button{margin-top:6px;border:0;background:none;color:var(--deep);font-weight:600;min-height:44px;padding:0}
+textarea{width:100%;min-height:90px;font:16px "JetBrains Mono",monospace;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:10px}
+.rd{display:grid;grid-template-columns:1fr;gap:2px;padding:14px 0;border-bottom:1px solid var(--line)}.rd small{font-size:14px;color:var(--soft)}.rd.ok b::after{content:" Ready";color:var(--deep)}
+</style>
+<main id="app"><div class="hero"><div class="w"><h1>Week 1 practice</h1><p>Loading your progress.</p></div></div></main>
+<nav id="nav" aria-label="Main"><a href="#today">Today</a><a href="#labs">Labs</a><a href="#progress">Progress</a></nav>
+
+<script id="data">
+// CONTENT. In multiple-choice questions the first option is the right one; the app shuffles them.
+// k: out = predict output, mc = choose, gap = fill the blank, bug = tap the wrong line, ord = put in order, card = flashcard
+const PY='https://docs.python.org/3/',MS='https://learn.microsoft.com/en-us/',FA='https://fastapi.tiangolo.com/',DK='https://docs.docker.com/',MD='https://developer.mozilla.org/en-US/docs/Web/HTTP/';
+const DAYS=[
+{n:'Python data and control flow',p:['An empty list, dict, string, 0 and None all count as false in an <code>if</code>. In JS an empty array counts as true.','<code>/</code> always gives a float. <code>//</code> rounds down, so -5 // 2 is -3, not -2.','<code>==</code> compares values, even for lists. <code>is</code> asks whether two names point to the same object.','An <code>if</code> or <code>for</code> does not create a scope. Variables set inside stay visible in the function.','Assigning a list copies the reference, just like C# and JS. Use <code>items.copy()</code> for a shallow copy.'],c:`# LINQ Where + Select, or JS filter + map
+names = [u["name"] for u in users if u["active"]]`},
+{n:'Functions, classes, modules',p:['Default values are created once, when the function is defined. Use <code>None</code> and create the list inside.','<code>self</code> is an explicit first parameter. It plays the role of <code>this</code>.','<code>*args</code> collects extra positional arguments in a tuple, <code>**kwargs</code> collects named ones in a dict.','Parameters after a bare <code>*</code> must be passed by name.','A virtual environment is a per-project package folder, similar in purpose to <code>node_modules</code>.'],c:`def add(item, items=None):
+    if items is None:
+        items = []
+    items.append(item)
+    return items`},
+{n:'Errors, JSON, settings, async',p:['<code>except</code> blocks are checked top to bottom, so put the most specific error first.','<code>json.loads</code> reads a string and <code>json.load</code> reads a file. The s means string.','Environment variables are always strings, so "False" counts as true.','Calling an <code>async</code> function only creates a coroutine. Nothing runs until you await or schedule it.','Retry temporary failures such as 429 and 503. Do not retry a 400 or a 401 unchanged.'],c:`import os
+
+db_url = os.environ["DB_URL"]          # KeyError if missing
+level = os.environ.get("LOG", "info")  # has a fallback`},
+{n:'Build a small API',p:['FastAPI routes are decorated functions, close to ASP.NET minimal APIs or Express handlers.','A parameter named in the path is a path parameter. Other simple types become query parameters.','A Pydantic model as a parameter means "read and check the JSON body". Bad input gets a 422.','Uvicorn is the server that runs the app, as Kestrel does for ASP.NET.','Use 401 when you do not know who is calling, and 403 when you know but they are not allowed.'],c:`from fastapi import FastAPI
+from pydantic import BaseModel
+
+app = FastAPI()
+
+class Item(BaseModel):
+    name: str
+    price: float
+
+@app.post("/items", status_code=201)
+def create(item: Item):
+    return {"name": item.name}`},
+{n:'Azure account, CLI, identity',p:['The levels are management group, subscription, resource group, resource. Access given at one level flows down.','Deleting a resource group deletes everything in it. That makes cleanup easy, and mistakes expensive.','A role assignment is who, what role and at which scope.','A managed identity gives an Azure resource its own identity, and Azure looks after the credential.','<code>DefaultAzureCredential</code> can use your CLI sign-in at home and the managed identity in Azure, with the same code.'],c:`from azure.identity import DefaultAzureCredential
+from azure.storage.blob import BlobServiceClient
+
+client = BlobServiceClient(
+    account_url=url,
+    credential=DefaultAzureCredential(),
+)`},
+{n:'Docker and Git',p:['An image is the packaged template. A container is a running instance of it, as an object is to a class.','Copy <code>requirements.txt</code> and install before copying your code, so code edits reuse the cached install.','In <code>-p 8080:8000</code>, the first number is your machine and the second is the container.','Inside a container, listen on 0.0.0.0. On 127.0.0.1 the published port cannot reach your app.','If a secret was pushed to Git, replace the secret first. Deleting the file leaves it in the history.'],c:`docker build -t myapi .
+docker run -p 8080:8000 -e LOG=debug myapi`},
+{n:'Self-test',p:['Twenty questions drawn from the whole week, weighted across every topic.','Aim for 80%. Anything you miss goes into your review pile.','The five readiness checks are on the Progress tab. They need both quiz results and your computer labs.'],c:''}
+];
+const L={
+ctl:PY+'tutorial/controlflow.html',ds:PY+'tutorial/datastructures.html',intro:PY+'tutorial/introduction.html',tr:PY+'library/stdtypes.html',cls:PY+'tutorial/classes.html',mod:PY+'tutorial/modules.html',venv:PY+'tutorial/venv.html',dc:PY+'library/dataclasses.html',faq:PY+'faq/programming.html',err:PY+'tutorial/errors.html',json:PY+'library/json.html',os:PY+'library/os.html',aio:PY+'library/asyncio-task.html',typ:PY+'library/typing.html',io:PY+'tutorial/inputoutput.html',
+f1:FA+'tutorial/first-steps/',fp:FA+'tutorial/path-params/',fq:FA+'tutorial/query-params/',fb:FA+'tutorial/body/',fe:FA+'tutorial/handling-errors/',fr:FA+'tutorial/response-model/',fs:FA+'tutorial/response-status-code/',fy:FA+'async/',fl:'https://flask.palletsprojects.com/en/stable/api/',
+hs:MD+'Reference/Status',hm:MD+'Reference/Methods',
+rg:MS+'azure/azure-resource-manager/management/overview',cli:MS+'cli/azure/group',acc:MS+'cli/azure/account',out:MS+'cli/azure/format-output-azure-cli',qry:MS+'cli/azure/use-azure-cli-successfully-query',bud:MS+'azure/cost-management-billing/costs/tutorial-acm-create-budgets',reg:MS+'azure/reliability/availability-zones-overview',tag:MS+'azure/azure-resource-manager/management/tag-resources',
+mi:MS+'entra/identity/managed-identities-azure-resources/overview',rb:MS+'azure/role-based-access-control/overview',ro:MS+'azure/role-based-access-control/built-in-roles',rt:MS+'azure/role-based-access-control/troubleshooting',bl:MS+'azure/storage/blobs/authorize-access-azure-active-directory',dac:MS+'azure/developer/python/sdk/authentication/credential-chains',kv:MS+'azure/key-vault/general/overview',
+df:DK+'reference/dockerfile/',dr:DK+'reference/cli/docker/container/run/',db:DK+'reference/cli/docker/buildx/build/',dc2:DK+'build/cache/',di:DK+'build/concepts/context/',dcon:DK+'get-started/docker-concepts/the-basics/what-is-a-container/',
+git:'https://git-scm.com/docs/gittutorial',gi:'https://git-scm.com/docs/gitignore',gs:'https://git-scm.com/docs/git-switch',gp:'https://git-scm.com/docs/git-pull',sec:'https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository'};
+const P='What does this print?';
+const Q=[
+{i:'p01',d:1,t:'Python',k:'out',q:P,c:`items = []
+if items:
+    print("yes")
+else:
+    print("no")`,o:['no','yes','TypeError'],e:'An empty list is falsy in Python. In JS, an empty array is truthy, so the same check would go the other way.',l:'tr'},
+{i:'p02',d:1,t:'Python',k:'out',q:P,c:`print(5 / 2, 5 // 2, -5 // 2)`,o:['2.5 2 -3','2.5 2 -2','2 2 -2','2.5 3 -3'],e:'/ always gives a float. // rounds down toward negative infinity, so -2.5 becomes -3. C# integer division would drop the fraction and give -2.',l:'intro'},
+{i:'p03',d:1,t:'Python',k:'out',q:P,c:`a = [1, 2, 3]
+b = a
+b.append(4)
+print(a)`,o:['[1, 2, 3, 4]','[1, 2, 3]','[4, 1, 2, 3]'],e:'b = a does not copy the list. Both names point to the same object, as with arrays in JS or a List in C#.',l:'faq'},
+{i:'p04',d:1,t:'Python',k:'out',q:P,c:`s = "azure"
+print(s[1:3], s[-1])`,o:['zu e','zur e','az r','zu r'],e:'A slice includes the start and leaves out the end, so 1:3 takes positions 1 and 2. Index -1 is the last character.',l:'intro'},
+{i:'p05',d:1,t:'Python',k:'gap',q:'Complete the comprehension.',c:`nums = [1, 2, 3, 4]
+evens = [n * n ___ n in nums if n % 2 == 0]`,o:['for','foreach','from','with'],e:'The shape is: result, for, item in source, if condition. It does the job of Where plus Select in LINQ.',l:'ds'},
+{i:'p06',d:1,t:'Python',k:'out',q:P,c:`d = {"a": 1}
+print(d.get("b"), d.get("b", 0))`,o:['None 0','KeyError','0 0','null 0'],e:'get returns None, or your fallback, when the key is missing. d["b"] would raise KeyError.',l:'tr'},
+{i:'p07',d:1,t:'Python',k:'out',q:P,c:`print(list(range(2, 8, 2)))`,o:['[2, 4, 6]','[2, 4, 6, 8]','[2, 8, 2]','[2, 3, 4, 5, 6, 7]'],e:'range takes start, stop and step. The stop value is never included.',l:'ctl'},
+{i:'p08',d:1,t:'Python',k:'out',q:P,c:`a = [1]
+b = [1]
+print(a == b, a is b)`,o:['True False','False False','True True','False True'],e:'== compares the contents of lists. is checks for the same object. In JS, === on two arrays only checks identity.',l:'tr'},
+{i:'p09',d:1,t:'Python',k:'out',q:P,c:`if True:
+    x = 5
+print(x)`,o:['5','NameError','None'],e:'An if block does not create a scope in Python. x would be out of reach in C#, or in JS with let.',l:'cls'},
+{i:'p10',d:1,t:'Python',k:'bug',q:'This code crashes. Tap the line that causes it.',c:`point = (3, 4)
+x, y = point
+point[0] = 10
+print(x)`,n:3,e:'Tuples cannot be changed, so assigning to an index raises TypeError. Use a list if the values must change.',l:'ds'},
+{i:'p11',d:1,t:'Python',k:'out',q:P,c:`print(len({1, 2, 2, 3}))`,o:['3','4','2','TypeError'],e:'Braces with plain values make a set, and a set keeps each value once.',l:'ds'},
+{i:'p12',d:1,t:'Python',k:'out',q:P,c:`print(type({}).__name__)`,o:['dict','set','object','list'],e:'Empty braces create a dictionary. For an empty set, write set().',l:'ds'},
+{i:'p13',d:1,t:'Python',k:'out',q:P,c:`for i, name in enumerate(["a", "b"], start=1):
+    print(i, name, end=" ")`,o:['1 a 2 b','0 a 1 b','a 1 b 2','1 a 1 b'],e:'enumerate gives an index with each item. start=1 changes the first number, not which items you get.',l:'ds'},
+
+{i:'p14',d:2,t:'Python',k:'out',q:P,c:`def add(item, items=[]):
+    items.append(item)
+    return items
+
+add(1)
+print(add(2))`,o:['[1, 2]','[2]','[1]','TypeError'],e:'The default list is created once, when the function is defined, and reused on each call. JS creates a new one per call. Use None as the default and create the list inside.',l:'ctl'},
+{i:'p15',d:2,t:'Python',k:'out',q:P,c:`def f(*args, **kwargs):
+    print(args, kwargs)
+
+f(1, 2, x=3)`,o:["(1, 2) {'x': 3}","[1, 2] {'x': 3}",'(1, 2, 3) {}',"{1, 2} ('x', 3)"],e:'Extra positional arguments arrive as a tuple. Extra named ones arrive as a dictionary.',l:'ctl'},
+{i:'p16',d:2,t:'Python',k:'gap',q:'Complete the constructor.',c:`class User:
+    def __init__(___, name):
+        self.name = name`,o:['self','this','cls','new'],e:'Python passes the instance as an explicit first parameter. By convention it is called self.',l:'cls'},
+{i:'p17',d:2,t:'Python',k:'bug',q:'Calling Counter().add() fails. Tap the line to fix.',c:`class Counter:
+    def __init__(self):
+        self.n = 0
+
+    def add():
+        self.n += 1`,n:5,e:'The method needs self as its first parameter: def add(self). Python passes the instance on every method call.',l:'cls'},
+{i:'p18',d:2,t:'Python',k:'out',q:'What happens here?',c:`def greet(name, *, loud=False):
+    print(name.upper() if loud else name)
+
+greet("Ana", True)`,o:['TypeError','ANA','Ana','Ana True'],e:'Parameters after the bare * can only be passed by name. The call must be greet("Ana", loud=True).',l:'ctl'},
+{i:'p19',d:2,t:'Python',k:'out',q:P,c:`def double(x):
+    x * 2
+
+print(double(3))`,o:['None','6','3','SyntaxError'],e:'There is no return, so the function returns None. The result of x * 2 is thrown away.',l:'ctl'},
+{i:'p20',d:2,t:'Python',k:'mc',q:'What does the block under if __name__ == "__main__": do?',o:['Runs only when the file is started directly','Runs each time another file imports it','Marks the entry point that Python requires','Runs only inside a virtual environment'],e:'On import, __name__ is the module name, so the block is skipped. Python does not require a Main method.',l:'mod'},
+{i:'p21',d:2,t:'Python',k:'ord',q:'Start a project on macOS or Linux and record its packages.',o:['python -m venv .venv','source .venv/bin/activate','pip install fastapi','pip freeze > requirements.txt'],e:'Create the environment, activate it, install into it, then save the exact versions. On Windows, activate with .venv\\Scripts\\activate.',l:'venv'},
+{i:'p22',d:2,t:'Python',k:'mc',q:'Two projects need different versions of the same package. What is the usual fix?',o:['Give each project its own virtual environment','Install both versions globally with pip, side by side','Rename one of the package folders by hand','Reinstall the package before each run'],e:'A virtual environment keeps each project’s packages apart. One environment can hold only one version of a package.',l:'venv'},
+{i:'p23',d:2,t:'Python',k:'gap',q:'Generate the constructor for this small data class.',c:`from dataclasses import dataclass
+
+___
+class User:
+    name: str
+    age: int = 0`,o:['@dataclass','@property','[Dataclass]','dataclass()'],e:'Python decorators start with @. This one adds __init__, a readable repr and equality, much like a C# record.',l:'dc'},
+{i:'p24',d:2,t:'Python',k:'out',q:P,c:`fs = [lambda: i for i in range(3)]
+print([f() for f in fs])`,o:['[2, 2, 2]','[0, 1, 2]','[3, 3, 3]','[0, 0, 0]'],e:'Each lambda looks up i when it is called, and by then i is 2. JS with let keeps a separate i for each pass. In Python, write lambda i=i: i.',l:'faq'},
+
+{i:'p25',d:3,t:'Python',k:'out',q:P,c:`try:
+    int("x")
+except ValueError:
+    print("bad", end=" ")
+finally:
+    print("done")`,o:['bad done','bad','done','ValueError'],e:'int("x") raises ValueError, which is caught. finally runs in every case, as in C# and JS.',l:'err'},
+{i:'p26',d:3,t:'Python',k:'bug',q:'"Not a number" never appears. Tap the line that hides it.',c:`try:
+    port = int(text)
+except Exception:
+    print("Something failed")
+except ValueError:
+    print("Not a number")`,n:3,e:'The first matching except wins, and Exception matches ValueError too. Put the specific one first. C# would refuse to compile this order, but Python stays silent.',l:'err'},
+{i:'p27',d:3,t:'Python',k:'gap',q:'text is a JSON string. Turn it into a dictionary.',c:`import json
+
+data = json.___(text)`,o:['loads','load','dumps','parse'],e:'loads reads a string, load reads an open file and dumps writes a string. parse is the JS name.',l:'json'},
+{i:'p28',d:3,t:'Python',k:'out',q:P,c:`import json
+print(json.dumps({"ok": True, "v": None}))`,o:['{"ok": true, "v": null}','{"ok": True, "v": None}',"{'ok': True, 'v': None}",'{"ok": 1, "v": ""}'],e:'dumps writes real JSON, so True becomes true and None becomes null.',l:'json'},
+{i:'p29',d:3,t:'Python',k:'mc',s:'env',q:'Your app cannot work without DB_URL. Which line fails right away if it is missing?',o:['os.environ["DB_URL"]','os.environ.get("DB_URL")','os.getenv("DB_URL")','os.environ.get("DB_URL", "")'],m:1,e:'Square brackets raise KeyError at once. The others return None or an empty string, and the failure shows up later somewhere confusing.',l:'os'},
+{i:'p30',d:3,t:'Python',k:'out',s:'env',q:P,c:`import os
+os.environ["DEBUG"] = "False"
+
+if os.environ["DEBUG"]:
+    print("debug on")
+else:
+    print("debug off")`,o:['debug on','debug off','TypeError'],e:'Environment variables are strings, and any non-empty string is truthy. Compare the text instead: os.environ["DEBUG"].lower() == "true".',l:'os'},
+{i:'p31',d:3,t:'Python',k:'out',q:P,c:`async def load():
+    print("running")
+    return 1
+
+result = load()
+print(type(result).__name__)
+result.close()`,o:['coroutine','running\ncoroutine','running\nint','Promise'],e:'Calling an async function only creates a coroutine, so "running" never prints. In C# and JS, the body would start straight away.',l:'aio'},
+{i:'p32',d:3,t:'Python',k:'gap',q:'Run both calls at the same time and collect the results.',c:`users, orders = await asyncio.___(
+    get_users(), get_orders()
+)`,o:['gather','all','WhenAll','join'],e:'asyncio.gather does the job of Promise.all in JS and Task.WhenAll in C#.',l:'aio'},
+{i:'p33',d:3,t:'Python',k:'out',q:P,c:`def double(n: int) -> int:
+    return n * 2
+
+print(double("ab"))`,o:['abab','TypeError','ab2','NaN'],e:'Python does not enforce type hints when code runs. Checkers such as mypy, and libraries such as Pydantic, make use of them.',l:'typ'},
+{i:'p34',d:3,t:'Python',k:'mc',q:'Your code calls a web service. Which response is worth retrying after a short wait?',o:['503 Service Unavailable','400 Bad Request','401 Unauthorized','404 Not Found'],e:'503 is usually temporary. The others describe a problem with the request, so sending it again unchanged gives the same answer.',l:'hs'},
+{i:'p35',d:3,t:'Python',k:'gap',q:'Make sure the file is closed, even after an error.',c:`___ open("config.json") as f:
+    data = json.load(f)`,o:['with','using','try','await'],e:'with closes the file when the block ends. It does the job of using in C#.',l:'io'},
+
+{i:'a01',d:4,t:'APIs',k:'ord',q:'Build the smallest health check API.',o:['from fastapi import FastAPI','app = FastAPI()','@app.get("/health")','def health():','    return {"status": "ok"}'],e:'Import, create the app, then decorate a function. The decorator sits directly above the function it registers.',l:'f1'},
+{i:'a02',d:4,t:'APIs',k:'mc',q:'Someone requests /items/abc. What do they get?',c:`@app.get("/items/{item_id}")
+def read(item_id: int):
+    return {"id": item_id}`,o:['422 with details of the bad value','200 with an id of "abc"','500, because int("abc") raises a ValueError','404 because no route matches'],e:'FastAPI uses the int hint to check the input, and answers 422 when it cannot convert the value.',l:'fp'},
+{i:'a03',d:4,t:'APIs',k:'gap',q:'Define a request body that FastAPI can check.',c:`from pydantic import BaseModel
+
+class Item(___):
+    name: str
+    price: float`,o:['BaseModel','object','Schema','Model'],e:'Pydantic models inherit from BaseModel. FastAPI reads the JSON body into one and checks each field.',l:'fb'},
+{i:'a04',d:4,t:'APIs',k:'mc',q:'Where does limit come from?',c:`@app.get("/items")
+def list_items(limit: int = 10):
+    ...`,o:['The query string, such as /items?limit=5','The last part of the URL path, such as /items/5','The JSON request body','A request header named limit'],e:'A simple parameter that is not named in the path becomes a query parameter. The default makes it optional.',l:'fq'},
+{i:'a05',d:4,t:'APIs',k:'gap',q:'Tell the caller that the item does not exist.',c:`if item is None:
+    raise ___(status_code=404, detail="Not found")`,o:['HTTPException','NotFoundError','HttpError','Response'],e:'You raise HTTPException rather than return it. FastAPI turns it into a JSON error response.',l:'fe'},
+{i:'a06',d:4,t:'APIs',k:'mc',q:'GET /users/me is handled by the /users/{user_id} route instead. What is the fix?',o:['Declare /users/me before /users/{user_id}','Declare /users/me after /users/{user_id}','Rename the user_id parameter to something else','Return a 404 when user_id equals "me"'],e:'FastAPI checks routes in the order you declare them, and the first match wins.',l:'fp'},
+{i:'a07',d:4,t:'APIs',k:'mc',q:'A FastAPI function returns a Python dictionary. What does the client receive?',o:['JSON, converted automatically','Text in Python dictionary format','An error unless you call json.dumps','An HTML page showing the values'],e:'FastAPI converts the return value to JSON and sets the content type for you.',l:'f1'},
+{i:'a08',d:4,t:'APIs',k:'mc',q:'Where is FastAPI’s interactive test page by default?',o:['/docs','/swagger','/api','/test'],m:1,e:'FastAPI serves Swagger UI at /docs and builds it from your routes and type hints.',l:'f1'},
+{i:'a09',d:4,t:'APIs',k:'gap',q:'Return the standard status for "created".',c:`@app.post("/items", status_code=___)
+def create(item: Item):
+    return item`,o:['201','200','202','204'],e:'201 means a new resource was created. Without status_code, FastAPI would answer 200.',l:'fs'},
+{i:'a10',d:4,t:'APIs',k:'mc',q:'What is Uvicorn’s job in a FastAPI project?',o:['It is the web server that runs the app','It checks request bodies against models','It installs the packages the app needs','It generates the API documentation'],e:'Uvicorn listens for requests and passes them to your app, as Kestrel does for ASP.NET. Pydantic does the checking.',l:'f1'},
+{i:'a11',d:4,t:'APIs',k:'mc',q:'In uvicorn main:app, what do the two parts mean?',o:['The module main.py and the variable app in it','The function main and the folder called app','The host name main and the app’s port','The Git branch main and the app name'],e:'The part before the colon is the Python module. The part after it is the FastAPI object inside.',l:'f1'},
+{i:'a12',d:4,t:'APIs',k:'bug',q:'This route freezes every other request for five seconds. Tap the cause.',c:`@app.get("/report")
+async def report():
+    time.sleep(5)
+    return {"done": True}`,n:3,e:'time.sleep blocks the event loop. Use await asyncio.sleep(5), or a plain def, which FastAPI runs in a thread pool.',l:'fy'},
+{i:'a13',d:4,t:'APIs',k:'mc',q:'In Flask, how do you read a JSON request body?',o:['request.get_json()','request.body.json','json.load(request)','await request.json()'],m:1,e:'Flask gives you a request object with get_json(). FastAPI normally uses a Pydantic parameter instead.',l:'fl'},
+{i:'a14',d:4,t:'APIs',k:'mc',q:'Your user object has a password_hash field. How does response_model=UserOut help?',o:['It sends only the fields that UserOut defines','It encrypts every field before it is sent','It hides the field from callers who are not signed in','It renames the fields to match the database'],e:'The response is filtered through the output model, so a field missing from UserOut never leaves the server.',l:'fr'},
+{i:'a15',d:4,t:'APIs',k:'gap',q:'Turn a Pydantic v2 model into a dictionary.',c:`data = item.___()`,o:['model_dump','to_dictionary','stringify','as_dict'],e:'model_dump gives a dictionary and model_dump_json gives a JSON string. Older code uses .dict(), which v2 deprecates.',l:'fb'},
+{i:'h01',d:4,t:'HTTP',k:'mc',q:'A request timed out and you do not know if it worked. Which method is risky to repeat?',o:['POST','GET','PUT','DELETE'],e:'POST is not idempotent, so repeating it can create a duplicate. Repeating the others should leave the server in the same state.',l:'hm'},
+{i:'h02',d:4,t:'HTTP',k:'mc',q:'The caller’s token is valid, but their role does not allow the action. Which status fits?',o:['403 Forbidden','401 Unauthorized','400 Bad Request','404 Not Found'],e:'403 means "I know who you are, and no". Despite its name, 401 means the caller is not authenticated.',l:'hs'},
+{i:'h03',d:4,t:'HTTP',k:'mc',q:'An Azure service answers 429. What should your code do?',o:['Wait, using Retry-After if present, then retry','Retry at once, in a tight loop','Sign in again to get a new token, then retry at once','Give up, since the request is malformed'],e:'429 means too many requests. Immediate retries make it worse. Many Azure SDK clients already do this waiting for you.',l:'hs'},
+{i:'h04',d:4,t:'HTTP',k:'card',q:'What is the difference between 201 and 202?',a:'201 Created: the work is finished and a new resource exists.\n\n202 Accepted: the request was taken, but the work is still going on.',l:'hs'},
+{i:'h05',d:4,t:'HTTP',k:'card',q:'What do 502, 503 and 504 mean?',a:'502: a gateway got a bad reply from the server behind it.\n\n503: the service is overloaded or down for now.\n\n504: a gateway waited too long for a reply.',l:'hs'},
+{i:'h06',d:4,t:'HTTP',k:'mc',q:'You want to change only a user’s email. Which method describes that best?',o:['PATCH','PUT','POST','HEAD'],e:'PATCH applies a partial change. PUT replaces the whole resource with what you send.',l:'hm'},
+
+{i:'z01',d:5,t:'Azure',k:'ord',q:'Order these from the widest level to the narrowest.',o:['Management group','Subscription','Resource group','Resource'],e:'Access and policy set at a wider level are inherited by the levels below it.',l:'rg'},
+{i:'z02',d:5,t:'Azure',k:'mc',s:'cli',q:'What happens to the resources when you delete their resource group?',o:['They are all deleted with it','They move to a default group','They stop, but remain stored','They stay until you delete each one'],e:'That is why one group per practice project makes cleanup easy. Check the name before you confirm.',l:'rg'},
+{i:'z03',d:5,t:'Azure',k:'mc',q:'A resource group is in West Europe. Can it hold a database in East US?',o:['Yes, the group’s region only stores its metadata','No, all resources must be in the same region as the group','Only if both regions form a region pair','Only after you move the group to East US'],e:'Resources can live in other regions than their group. The group’s location says where its own metadata is kept.',l:'rg'},
+{i:'z04',d:5,t:'Azure',k:'gap',s:'cli',q:'Make a new resource group.',c:`az group ___ --name rg-learn --location westeurope`,o:['create','new','add','init'],e:'Azure CLI commands follow a pattern: az, the thing, then the action. Creating is nearly always create.',l:'cli'},
+{i:'z05',d:5,t:'Azure',k:'ord',s:'cli',q:'Do a full practice round with the CLI.',o:['az login','az account set --subscription "Learning"','az group create --name rg-learn --location westeurope','az group delete --name rg-learn'],e:'Sign in, choose the subscription, create, then clean up. Choosing the subscription first stops you building in the wrong one.',l:'cli'},
+{i:'z06',d:5,t:'Azure',k:'mc',s:'cli',q:'What does --no-wait do in az group delete --name rg-learn --no-wait?',o:['Returns at once while the deletion continues','Skips the question that asks you to confirm','Deletes only the resources that are stopped','Cancels the deletion if it takes too long'],e:'The command returns without waiting for the operation to finish. To skip the confirmation question, use --yes.',l:'cli'},
+{i:'z07',d:5,t:'Azure',k:'mc',s:'cli',q:'Which command shows the subscription you are working in now?',o:['az account show','az subscription current','az group show','az login --status'],m:1,e:'It is worth running before you create anything. az account list shows every subscription you can use.',l:'acc'},
+{i:'z08',d:5,t:'Azure',k:'gap',s:'cli',q:'Show the result as easy-to-read columns.',c:`az group list --output ___`,o:['table','grid','columns','pretty'],e:'The default output is JSON. table is for reading, and tsv is handy in scripts.',l:'out'},
+{i:'z09',d:5,t:'Azure',k:'mc',q:'Your Azure budget reaches 100%. What happens by default?',o:['You get an alert and resources keep running','All resources in the subscription shut down','New resources are blocked until next month','Azure refunds anything above the budget'],e:'A budget warns you, but does not cap spending. Deleting practice resources is what stops the cost.',l:'bud'},
+{i:'z10',d:5,t:'Azure',k:'mc',s:'cli',q:'What does this return?',c:`az group list --query "[].name" -o tsv`,o:['Just the group names, one per line','Every detail of each group, as JSON','The first resource group only','The groups whose name is empty'],e:'--query filters the output with JMESPath. [] walks the list and .name picks one field.',l:'qry'},
+{i:'z11',d:5,t:'Azure',k:'card',q:'Region or availability zone: what is the difference?',a:'Region: a geographic area with one or more datacenters, such as West Europe.\n\nAvailability zone: a separate group of datacenters inside a region, with its own power, cooling and network. Not every region has zones.',l:'reg'},
+{i:'z12',d:5,t:'Azure',k:'mc',q:'What should you check first when choosing a region?',o:['Service availability, data rules and distance to users','Which region was opened most recently','Which region your other subscriptions happen to use by default','Whether your resource group is already there'],e:'Not every service or model is offered in every region. Prices can differ between regions too.',l:'rg'},
+{i:'z13',d:5,t:'Azure',k:'mc',q:'You want to see cost by project across several resource groups. What helps most?',o:['Tags, such as project=ai200','Renaming each resource by hand','A separate region per project','A resource lock on each group'],e:'Tags are name and value pairs that you can group by in cost analysis. They are not inherited from the resource group by default.',l:'tag'},
+{i:'z14',d:5,t:'Azure',k:'card',s:'cli',q:'Which command checks whether a resource group exists, and what does it return?',a:'az group exists --name rg-learn\n\nIt returns true or false. Use it after a delete to confirm the group is gone.',l:'cli'},
+{i:'z15',d:5,t:'Azure',k:'mc',q:'How many resource groups can a single resource belong to?',o:['Exactly one','One per region','As many as you tag','Two, for backup'],e:'Many resources can be moved to another group, but each is in only one group at a time.',l:'rg'},
+{i:'i01',d:5,t:'Identity',k:'mc',s:'mi',q:'Your API in Azure must read from a storage account. What is the best way to authenticate?',o:['A managed identity with an Azure role','The account key in an environment variable','The account key in the source code','A .env file in a private repository'],e:'With a managed identity, there is no secret for you to store, leak or rotate. An environment variable keeps the key out of your code, but it is still a stored secret.',l:'mi'},
+{i:'i02',d:5,t:'Identity',k:'mc',s:'mi',q:'You delete a web app that has a system-assigned managed identity. What happens to the identity?',o:['It is deleted together with the app','It stays until you delete it yourself','It becomes a user-assigned identity','It moves to the resource group'],e:'A system-assigned identity shares the life of its resource. A user-assigned one is a separate resource with its own life.',l:'mi'},
+{i:'i03',d:5,t:'Identity',k:'mc',s:'mi',q:'Five container apps need the same access. Which identity saves the most setup?',o:['One user-assigned identity shared by all five','Five system-assigned identities, one per app','One system-assigned identity shared by all five','A shared user account with a strong password'],e:'A user-assigned identity can be attached to several resources, so you assign its roles once. A system-assigned one cannot be shared.',l:'mi'},
+{i:'i04',d:5,t:'Identity',k:'mc',q:'Which three things make up an Azure role assignment?',o:['Security principal, role definition, scope','User name, password, subscription','Resource name, resource group name, region','Token, expiry date, permission'],e:'Who gets access, what they may do, and where it applies.',l:'rb'},
+{i:'i05',d:5,t:'Identity',k:'mc',q:'You give Sam the Reader role on a subscription. What can Sam view?',o:['Every resource group and resource in it','Only the subscription’s own settings','Only resources created after today','Nothing, until Reader is assigned on each group'],e:'Role assignments are inherited by everything below their scope. That is also why wide scopes deserve care.',l:'rb'},
+{i:'i06',d:5,t:'Identity',k:'mc',q:'An app only reads blobs from one container. Which assignment follows least privilege?',o:['Storage Blob Data Reader on that container','Storage Blob Data Owner on that container','Storage Blob Data Reader on the subscription','Contributor on the whole storage account'],e:'Choose the smallest role at the narrowest scope that still works.',l:'bl'},
+{i:'i07',d:5,t:'Identity',k:'mc',q:'You are Contributor on a storage account, yet reading a blob with your Entra sign-in gives 403. Why?',o:['Contributor manages the account but has no blob data role','Contributor has been replaced by the Owner role','Blob data can only be read by a managed identity, not by people','Entra ID sign-in is not supported for storage'],e:'Managing a resource and reading its data are separate permissions. Add a data role such as Storage Blob Data Reader.',l:'bl'},
+{i:'i08',d:5,t:'Identity',k:'gap',s:'mi',q:'Use one credential that works both on your machine and in Azure.',c:`from azure.identity import DefaultAzureCredential
+
+credential = ___()`,o:['DefaultAzureCredential','AzureKeyCredential','PasswordCredential','AzureLogin'],e:'It tries several sign-in methods in order until one works, so your code stays the same in both places.',l:'dac'},
+{i:'i09',d:5,t:'Identity',k:'mc',s:'mi',q:'Your code uses DefaultAzureCredential. On your laptop, after az login, what does it typically use?',o:['Your Azure CLI sign-in','The app’s managed identity','A password saved in the SDK','An anonymous connection'],e:'It works through a chain of sources, and your CLI sign-in is one of them. In Azure, the same code can pick up the managed identity.',l:'dac'},
+{i:'i10',d:5,t:'Identity',k:'gap',q:'Connect to Blob Storage without a key.',c:`client = BlobServiceClient(
+    account_url=url,
+    ___=DefaultAzureCredential(),
+)`,o:['credential','password','auth','identity'],e:'Azure SDK clients for Python share the same shape: an endpoint plus a credential.',l:'dac'},
+{i:'i11',d:5,t:'Identity',k:'mc',q:'How do Microsoft Entra ID and Azure RBAC split the work?',o:['Entra ID proves who you are, RBAC decides what you may do','RBAC proves who you are, Entra ID decides what you may do','Entra ID covers people, RBAC covers applications','Entra ID is for the portal, RBAC is for the CLI'],e:'Authentication comes first, then authorization. Both apply to people and to applications.',l:'rb'},
+{i:'i12',d:5,t:'Identity',k:'card',s:'mi',q:'How does a managed identity differ from an ordinary service principal?',a:'A service principal is an identity for an app. You usually look after its secret or certificate yourself.\n\nA managed identity is a special kind of service principal. Azure creates and rotates its credential, and you never see it.',l:'mi'},
+{i:'i13',d:5,t:'Identity',k:'mc',q:'A Contributor tries to give a teammate access to a resource group. What happens?',o:['It fails, because Contributor cannot assign roles','It works, but only for the Reader role','It works, since Contributor has full access to the group','It fails unless both are in the same region'],e:'Contributor can manage resources but cannot grant access. Owner or User Access Administrator can.',l:'ro'},
+{i:'i14',d:5,t:'Identity',k:'mc',s:'mi',q:'Your app needs an API key for a service outside Azure. Where should the key live?',o:['In Key Vault, read with a managed identity','In the Docker image, as an ENV line','In the private repository, inside a hidden folder','In a tag on the resource group'],e:'A managed identity cannot replace another company’s key, but it can open the vault that holds it. No secret needs to be in your code.',l:'kv'},
+{i:'i15',d:5,t:'Identity',k:'mc',q:'You assigned the right role a minute ago and still get 403. What is the most likely reason?',o:['The new assignment has not taken effect everywhere yet','The role must be assigned twice to become active','The resource must be created again before new roles can apply','Role assignments only start the following day'],e:'Role changes can take several minutes to reach everywhere. Wait, sign in again if needed, and retry before changing anything else.',l:'rt'},
+
+{i:'k01',d:6,t:'Docker',k:'mc',q:'An image is to a container as...',o:['a class is to an object','an object is to a class','a function is to its return value','a file is to its folder'],e:'The image is the template. You can start many containers from one image.',l:'dcon'},
+{i:'k02',d:6,t:'Docker',k:'ord',q:'Order this Dockerfile so that editing your code does not reinstall the packages.',o:['FROM python:3.12-slim','WORKDIR /app','COPY requirements.txt .','RUN pip install -r requirements.txt','COPY . .','CMD ["uvicorn", "main:app", "--host", "0.0.0.0"]'],e:'Docker reuses cached layers until something changes. Copying your code after the install keeps the install cached.',l:'dc2'},
+{i:'k03',d:6,t:'Docker',k:'mc',q:'You run docker run -p 8080:8000 myapi. Which address do you open on your machine?',o:['http://localhost:8080','http://localhost:8000','http://myapi:8080','http://localhost:8080:8000'],m:1,e:'The order is host:container. Your machine listens on 8080 and forwards to 8000 inside the container.',l:'dr'},
+{i:'k04',d:6,t:'Docker',k:'gap',q:'Build an image and name it myapi.',c:`docker build ___ myapi .`,o:['-t','-n','-i','-p'],e:'-t sets the name and an optional tag. The final dot is the folder sent to the build.',l:'db'},
+{i:'k05',d:6,t:'Docker',k:'mc',q:'Your API runs in a container with the port published, but the browser cannot connect. The log says it listens on 127.0.0.1. What is the fix?',o:['Make the app listen on 0.0.0.0','Publish the port a second time','Rebuild with a larger base image','Add the port to requirements.txt'],e:'Inside a container, 127.0.0.1 means the container itself. 0.0.0.0 accepts connections arriving from outside it.',l:'dr'},
+{i:'k06',d:6,t:'Docker',k:'mc',s:'env',q:'How should a container get its database password on your laptop?',o:['Passed when it starts, with -e or --env-file','Written in the Dockerfile with an ENV line','Copied into the image, inside a hidden .env file','Printed by the app during the build'],e:'Anything written into an image can be read by whoever has the image. Pass settings when the container starts. In Azure, prefer a managed identity.',l:'dr'},
+{i:'k07',d:6,t:'Docker',k:'card',q:'In a Dockerfile, what is the difference between RUN and CMD?',a:'RUN happens while the image is being built, such as installing packages.\n\nCMD is the default command when a container starts, such as launching your API.',l:'df'},
+{i:'k08',d:6,t:'Docker',k:'mc',q:'What does a .dockerignore file do?',o:['Keeps listed files out of the build','Hides containers from docker ps','Stops Git from tracking the image','Lists the packages to skip installing'],e:'Leaving out .venv, .git and .env makes builds faster and keeps secrets out of the image.',l:'di'},
+{i:'g01',d:6,t:'Git',k:'ord',q:'Get a repository, then share a change.',o:['git clone https://github.com/you/api.git','git add main.py','git commit -m "Add health check"','git push'],e:'Clone once. After that, the loop is edit, add, commit, push.',l:'git'},
+{i:'g02',d:6,t:'Git',k:'mc',s:'env',q:'You pushed an API key by accident. What should you do first?',o:['Revoke or replace the key','Delete the file and commit again','Make the repository private','Add the file to .gitignore'],e:'Treat the key as leaked. The other steps do not remove it from the history, or from copies that others already have.',l:'sec'},
+{i:'g03',d:6,t:'Git',k:'gap',q:'Commit with a short message.',c:`git commit ___ "Fix timeout"`,o:['-m','-t','-c','-n'],e:'-m gives the message in the command. Without it, Git opens an editor.',l:'git'},
+{i:'g04',d:6,t:'Git',k:'mc',s:'env',q:'You add .env to .gitignore, but Git still tracks it. Why?',o:['It was already committed before you ignored it','.gitignore has no effect on files that start with a dot','.gitignore only works after a push','The file must be empty to be ignored'],e:'.gitignore affects only untracked files. Run git rm --cached .env, commit, and replace any secret that was pushed.',l:'gi'},
+{i:'g05',d:6,t:'Git',k:'card',q:'What does git pull do, compared with git fetch?',a:'git fetch downloads new commits but leaves your files alone.\n\ngit pull fetches, then brings those commits into your current branch by merging or rebasing.',l:'gp'},
+{i:'g06',d:6,t:'Git',k:'mc',q:'Which command creates a branch called login and moves you to it?',o:['git switch -c login','git branch login','git clone login','git commit login'],m:1,e:'git branch login creates the branch but leaves you where you are. git checkout -b login also does both.',l:'gs'}
+];
+const LABS=[
+{h:'Session 1: build the API',s:'After day 4. About an hour.',a:[
+{i:'venv',n:'Create a project with a virtual environment',c:`mkdir myapi && cd myapi
+python -m venv .venv
+source .venv/bin/activate
+# Windows: .venv\\Scripts\\activate
+pip install fastapi uvicorn
+pip freeze > requirements.txt`},
+{i:'api',n:'Write an API that accepts and returns JSON',x:'Save as main.py, run it, then send a request from http://127.0.0.1:8000/docs. Write the code yourself first and compare after.',c:`import os
+from fastapi import FastAPI
+from pydantic import BaseModel
+
+app = FastAPI()
+GREETING = os.environ.get("GREETING", "Hello")
+
+class Person(BaseModel):
+    name: str
+
+@app.post("/greet")
+def greet(person: Person):
+    return {"message": f"{GREETING}, {person.name}"}
+
+# Run it with: uvicorn main:app --reload`},
+{i:'env',n:'Change GREETING without editing the code',c:`# macOS or Linux
+GREETING="Hola" uvicorn main:app
+# Windows PowerShell
+$env:GREETING="Hola"; uvicorn main:app`}]},
+{h:'Session 2: Azure CLI and identity',s:'After day 5. Set the spending alert first.',a:[
+{i:'bud',n:'Set a budget with an email alert',x:'In the Azure portal, search for Cost Management, open Budgets and add one. It warns you, but does not stop spending.'},
+{i:'rg',n:'Create a resource group, then delete it',c:`az login
+az account show --output table
+az group create --name rg-learn --location westeurope
+az group list --output table
+az group delete --name rg-learn
+az group exists --name rg-learn`,x:'The last command should print false.'},
+{i:'tok',n:'Sign in from Python without a password',x:'This uses your az login session. It creates nothing in Azure.',c:`# pip install azure-identity
+from azure.identity import DefaultAzureCredential
+
+cred = DefaultAzureCredential()
+token = cred.get_token("https://management.azure.com/.default")
+print("Signed in, token expires at", token.expires_on)`},
+{i:'say',n:'Explain why a managed identity beats a stored password',x:'Say it aloud or write three sentences, without notes. Cover who holds the credential, who rotates it and what could leak.'}]},
+{h:'Session 3: run it in Docker',s:'After day 6. You need Docker installed.',a:[
+{i:'dkr',n:'Build the image and run the API in a container',x:'Save the first part as Dockerfile, and list .venv, .git and .env in .dockerignore. Then open http://localhost:8080/docs.',c:`FROM python:3.12-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+COPY . .
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+
+# In your terminal:
+# docker build -t myapi .
+# docker run -p 8080:8000 -e GREETING=Hola myapi`},
+{i:'git',n:'Push the project to GitHub',x:'Check that .env and .venv are in .gitignore before the first commit.'}]}
+];
+const READY=[
+{n:'Write an API that accepts and returns JSON',f:q=>q.t==='APIs',w:'API questions',l:'api'},
+{n:'Read settings from environment variables, with no secrets in code',f:q=>q.s==='env',w:'settings and secrets questions',l:'env'},
+{n:'Run it in Docker on your machine',f:q=>q.t==='Docker',w:'Docker questions',l:'dkr'},
+{n:'Create and delete a resource group with the CLI',f:q=>q.s==='cli',w:'CLI questions',l:'rg'},
+{n:'Explain why a managed identity beats a stored password',f:q=>q.s==='mi',w:'managed identity questions',l:'say'}
+];
+</script>
+<script id="appjs">
+{
+const $=s=>document.querySelector(s),app=$('#app'),KEY='ai200w1',SK='ai200w1s',DAY=864e5;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const byId=Object.fromEntries(Q.map(q=>[q.i,q])),KIND={out:'Predict the output',mc:'Choose one',gap:'Fill the blank',bug:'Spot the bug',ord:'Put it in order',card:'Flashcard'};
+const mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},put=(k,v)=>{try{v?localStorage.setItem(k,JSON.stringify(v)):localStorage.removeItem(k)}catch{}};
+// S.q[id]=[last answer right 0/1, review box, due time, answered at]; l=labs, k=days marked known: [0/1, time]; x=self-test [right,total,time]
+const clean=o=>{const r={v:1,q:{},l:{},k:{},x:null},num=a=>Array.isArray(a)&&a.every(n=>typeof n==='number'&&isFinite(n));
+ if(o&&typeof o==='object'){for(const i in o.q||{})if(byId[i]&&num(o.q[i])&&o.q[i].length===4)r.q[i]=o.q[i];
+ for(const p of['l','k'])for(const i in o[p]||{})if(/^\w{1,8}$/.test(i)&&num(o[p][i])&&o[p][i].length===2)r[p][i]=o[p][i];if(num(o.x)&&o.x.length===3)r.x=o.x}return r};
+const merge=(a,b)=>{b=clean(b);for(const p of['q','l','k'])for(const i in b[p]){const n=b[p][i],m=a[p][i];if(!m||n.at(-1)>m.at(-1))a[p][i]=n}if(b.x&&(!a.x||b.x[2]>a.x[2]))a.x=b.x;return a};
+let S=clean(load(KEY)),R=load(SK),doc=null,timer,busy=false,again=false,note='';
+if(!R||!Array.isArray(R.ids)||!R.ids.every(i=>byId[i])||!(R.p<R.ids.length))R=null;
+const push=async()=>{if(!doc)return;if(busy){again=true;return}busy=true;try{await doc.set(JSON.parse(JSON.stringify(S)))}catch{}busy=false;if(again){again=false;push()}};
+const save=()=>{put(KEY,S);clearTimeout(timer);timer=setTimeout(push,800)};
+const seen=q=>!!S.q[q.i],right=q=>S.q[q.i]?.[0]===1,due=()=>Q.filter(q=>{const r=S.q[q.i];return r&&r[1]&&r[2]<=Date.now()});
+const dq=d=>Q.filter(q=>q.d===d),known=d=>S.k[d]?.[0]===1,frac=d=>d===7?(S.x?1:0):known(d)?1:dq(d).filter(seen).length/dq(d).length;
+const cur=()=>{for(let d=1;d<7;d++)if(frac(d)<1)return d;return 7};
+const mark=(q,ok)=>{const n=Date.now(),r=S.q[q.i];let b=r?r[1]:0,u=r?r[2]:0;
+ if(!ok){b=1;u=n}else if(b&&n>=u){b++;if(b>3){b=0;u=0}else u=n+(b===2?1:3)*DAY}S.q[q.i]=[ok?1:0,b,u,n];save()};
+const start=(m,ids,d=0)=>{R={m,d,ids,p:0,s:0,miss:[]};put(SK,R);quiz()};
+const daySet=d=>{const a=dq(d),un=a.filter(q=>!seen(q)),bad=a.filter(q=>seen(q)&&!right(q));return (un.length?un:bad.length?mix(bad):mix(a)).slice(0,10).map(q=>q.i)};
+const testSet=()=>{const n={1:3,2:3,3:3,4:4,5:4,6:3};return mix(Object.entries(n).flatMap(([d,c])=>mix(dq(+d).filter(q=>q.k!=='card')).slice(0,c))).map(q=>q.i)};
+const checkSet=()=>['p02','p08','p09','p10','p04','p14','p18','p19','p23','p24'];
+const show=(h,tab)=>{app.innerHTML=h;$('#nav').hidden=!tab;$('#nav').style.display=tab?'':'none';for(const a of $('#nav').children)a.hash==='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');scrollTo(0,0)};
+const on=(s,f)=>app.querySelectorAll(s).forEach(e=>e.onclick=()=>f(e));
+
+const home=()=>{const c=cur(),n=due().length,any=Object.keys(S.q).length,fill=d=>{const f=frac(d)*100;return `background:linear-gradient(to top,#fff ${f}%,#00a862 ${f}%)`};
+ show(`<div class="hero"><div class="w"><h1>Week 1 practice</h1><p>${any?`${any} of ${Q.length} questions answered. Next up: ${DAYS[c-1].n.replace(/^[A-Z](?=[a-z])/,m=>m.toLowerCase())}.`:'Foundations for the Azure AI-200 exam, for someone who already codes in C# and JavaScript.'}</p>
+ <div class="path">${DAYS.map((x,i)=>`<button data-d="${i+1}" class="${i+1===c?'now':''}" aria-label="Day ${i+1}, ${x.n}"><i style="${fill(i+1)}">${i+1}</i></button>`).join('')}</div>
+ ${R?`<button class="go" id="res">Resume, question ${R.p+1} of ${R.ids.length}</button>`:''}
+ ${any?`<button class="go ${R?'alt':''}" id="next">${c===7?'Go to the self-test':'Continue day '+c}</button>`:`<button class="go ${R?'alt':''}" id="chk">Take the 10-question Python check</button><button class="go alt" id="next">Start at day 1</button>`}
+ ${n?`<button class="go alt" id="rev">Review ${n} missed ${n===1?'question':'questions'}</button>`:''}</div></div>
+ <div class="w"><section><h2>Your seven days</h2>${DAYS.map((x,i)=>{const d=i+1,t=dq(d),s=t.filter(seen).length;return `<button class="day" data-d="${d}"><b>${d}. ${x.n}</b><span>${d===7?(S.x?Math.round(S.x[0]/S.x[1]*100)+'%':'20 questions'):known(d)?'Known':s+' of '+t.length}</span><div class="bar"><i style="width:${frac(d)*100}%"></i></div></button>`}).join('')}</section></div>`,'today');
+ on('[data-d]',e=>lesson(+e.dataset.d));on('#res',quiz);on('#next',()=>lesson(c));on('#chk',()=>start('check',checkSet()));on('#rev',()=>start('review',mix(due()).slice(0,10).map(q=>q.i)))};
+
+const lesson=d=>{const x=DAYS[d-1],un=dq(d).filter(q=>!seen(q)).length;
+ show(`<div class="w"><div class="top"><button id="bk">Back</button></div><div class="stack2" style="gap:18px"><p class="kind">Day ${d}</p><h1>${x.n}</h1>${x.p.map(p=>`<p>${p}</p>`).join('')}${x.c?`<pre>${esc(x.c)}</pre>`:''}
+ <button class="go" id="st">${d===7?'Start the self-test':un?`Answer ${Math.min(10,un)} questions`:'Practise again'}</button>${d<3?`<button class="go alt" id="kn">${known(d)?'Put this day back in my plan':'I know this, skip the day'}</button>`:''}</div></div>`,'today');
+ on('#bk',home);on('#st',()=>d===7?start('test',testSet(),7):start('day',daySet(d),d));on('#kn',()=>{S.k[d]=[known(d)?0:1,Date.now()];save();home()})};
+
+const quiz=()=>{const q=byId[R.ids[R.p]];let pick=[],done=false;const mono=['out','gap','ord'].includes(q.k)&&q.i!=='z01'||q.m?' m':'';
+ const code=q.c&&q.k!=='bug'?`<pre>${esc(q.c)}</pre>`:'';let body='';
+ const ops=q.o?mix(q.o.map((t,i)=>({t,i}))):[];if(q.k==='ord')while(ops.every((o,i)=>o.i===i))ops.reverse();
+ if(q.k==='bug')body=`<div class="lines">${q.c.split('\n').map((t,i)=>t.trim()?`<button data-n="${i+1}">${esc(t)}</button>`:'').join('')}</div>`;
+ else if(q.k==='card')body=`<button class="go" id="flip">Show the answer</button>`;
+ else if(q.k==='ord')body=`<div class="slot" id="slot"></div><div class="stack2" id="pool"></div><button class="go" id="ck" disabled>Check</button>`;
+ else body=ops.map(o=>`<button class="op${mono}" data-o="${o.i}">${esc(o.t)}</button>`).join('');
+ show(`<div class="w"><div class="top"><button id="bk">Exit</button><div class="bar"><i style="width:${R.p/R.ids.length*100}%"></i></div><span>${R.p+1} of ${R.ids.length}</span></div>
+ <div class="stack2"><p class="kind">${KIND[q.k]}</p><p class="ask">${esc(q.q)}</p>${code}${body}<div id="fb" class="stack2" aria-live="polite"></div></div></div>`,'');
+ on('#bk',home);
+ const end=(ok,txt)=>{if(done)return;done=true;mark(q,ok);if(ok)R.s++;else R.miss.push(q.i);const last=R.p+1>=R.ids.length;R.p++;put(SK,last?null:R);
+  app.querySelectorAll('.op,.lines button').forEach(b=>b.disabled=true);
+  $('#fb').innerHTML=`<div class="fb ${ok?'':'no'}"><b>${ok?'Correct':q.k==='card'?'Added to your review pile':'Not quite'}</b>${txt?`<p>${esc(txt)}</p>`:''}<a href="${L[q.l]}" target="_blank" rel="noopener">Read the documentation</a></div><button class="go" id="nx">${last?'See your result':'Next'}</button>`;
+  on('#nx',()=>last?result():quiz());$('#nx').scrollIntoView({block:'nearest'})};
+ on('[data-n]',b=>{if(done)return;const ok=+b.dataset.n===q.n;if(!ok)b.classList.add('n');$(`[data-n="${q.n}"]`).classList.add('y');end(ok,q.e)});
+ on('#flip',b=>{b.outerHTML=`<div class="fb">${q.a.split('\n\n').map(t=>`<p>${esc(t)}</p>`).join('')}</div><button class="go" id="g1">I knew it</button><button class="go alt" id="g0">Review it again later</button>`;
+  const f=ok=>{$('#g1').remove();$('#g0').remove();end(ok,'')};on('#g1',()=>f(true));on('#g0',()=>f(false));$('#g0').scrollIntoView({block:'nearest'})});
+ if(q.k==='ord'){const draw=()=>{const b=o=>`<button class="op${mono}" data-w="${o.i}">${esc(o.t)}</button>`;$('#slot').innerHTML=pick.map(b).join('');$('#pool').innerHTML=ops.filter(o=>!pick.includes(o)).map(b).join('');$('#ck').disabled=pick.length<ops.length;
+   on('[data-w]',e=>{const o=ops.find(o=>o.i===+e.dataset.w);pick=pick.includes(o)?pick.filter(p=>p!==o):[...pick,o];draw()})};draw();
+  on('#ck',()=>{const ok=pick.every((o,i)=>o.i===i);[...$('#slot').children].forEach((e,i)=>e.classList.add(pick[i].i===i?'y':'n'));$('#ck').remove();
+   if(!ok)$('#pool').innerHTML='<p><b>Right order</b></p>'+q.o.map(t=>`<div class="op y${mono}">${esc(t)}</div>`).join('');end(ok,q.e)})}
+ else if(!['bug','card'].includes(q.k))on('[data-o]',b=>{if(done)return;const ok=b.dataset.o==='0';if(!ok)b.classList.add('n');$('[data-o="0"]').classList.add('y');end(ok,q.e)});
+};
+
+const result=()=>{const r=R,t=r.ids.length,pc=Math.round(r.s/t*100);R=null;put(SK,null);
+ if(r.m==='test'){S.x=[r.s,t,Date.now()];save()}
+ const more=r.d&&r.d<7&&dq(r.d).some(q=>!seen(q)),pass=r.m==='check'&&r.s>=8;
+ const msg=r.m==='test'?(pc>=80?'You passed the self-test. Check the Progress tab for your readiness list.':'The target is 80%. Review what you missed, then try a fresh set.'):r.m==='check'?(pass?'You know the main Python differences. You can skip days 1 and 2 and spend the time on Azure.':'Days 1 and 2 are worth doing. The ones you missed are in your review pile.'):r.miss.length?'Missed questions come back until you get them right three times, spaced over a few days.':'A clean round.';
+ show(`<div class="hero"><div class="w"><p>You got</p><div class="big">${r.s} of ${t}</div><p>${msg}</p>
+ ${pass?'<button class="go" id="sk">Skip days 1 and 2</button>':''}${more?'<button class="go" id="mo">Next questions for this day</button>':''}${r.miss.length?`<button class="go alt" id="rt">Retry the ${r.miss.length} you missed</button>`:''}<button class="go alt" id="hm">Back to today</button></div></div>
+ ${r.miss.length?`<div class="w"><section><h2>Look at these again</h2>${r.miss.map(i=>`<div class="rd"><b>${esc(byId[i].q)}</b><small>${esc(byId[i].e||byId[i].a)}</small></div>`).join('')}</section></div>`:''}`,'today');
+ on('#hm',home);on('#mo',()=>start('day',daySet(r.d),r.d));on('#rt',()=>start('review',r.miss));on('#sk',()=>{S.k[1]=S.k[2]=[1,Date.now()];save();home()})};
+
+const labs=()=>{show(`<div class="w"><section class="stack2" style="padding-bottom:0"><h1>Computer labs</h1><p>Quizzes teach you to recognise good code. These three sessions teach you to write it, so do them at a computer.</p></section>${LABS.map(s=>`<section style="padding-bottom:0"><h2>${s.h}</h2><p class="soft">${s.s}</p>${s.a.map(a=>`<div class="lab"><label><input type="checkbox" id="lab-${a.i}" ${S.l[a.i]?.[0]?'checked':''}><span>${a.n}</span></label>${a.x?`<p>${a.x}</p>`:''}${a.c?`<div class="cp"><pre>${esc(a.c)}</pre><button data-c="${a.i}">Copy</button></div>`:''}</div>`).join('')}</section>`).join('')}</div>`,'labs');
+ app.querySelectorAll('input').forEach(e=>e.onchange=()=>{S.l[e.id.slice(4)]=[e.checked?1:0,Date.now()];save()});
+ on('[data-c]',async b=>{const a=LABS.flatMap(s=>s.a).find(a=>a.i===b.dataset.c);try{await navigator.clipboard.writeText(a.c);b.textContent='Copied'}catch{b.textContent='Copy failed. Select the text instead'}})};
+
+const prog=()=>{const T=[...new Set(Q.map(q=>q.t))];
+ const rd=READY.map(r=>{const a=Q.filter(r.f),n=a.filter(right).length,ok=n/a.length>=.8,lab=!!S.l[r.l]?.[0];return{...r,ok:ok&&lab,txt:`${n} of ${a.length} ${r.w} right${ok?'':`, need ${Math.ceil(a.length*.8)}`}. Lab ${lab?'done':'not done yet'}.`}});
+ show(`<div class="hero"><div class="w"><p>Ready for week 2</p><div class="big">${rd.filter(r=>r.ok).length} of 5</div><p>Each check needs 80% of its questions right and its lab done.</p></div></div>
+ <div class="w"><section><h2>Readiness checks</h2>${rd.map(r=>`<div class="rd ${r.ok?'ok':''}"><b>${r.n}</b><small>${r.txt}</small></div>`).join('')}</section>
+ <section><h2>By topic</h2>${T.map(t=>{const a=Q.filter(q=>q.t===t),n=a.filter(right).length;return `<div class="day"><b>${t}</b><span>${n} of ${a.length} right</span><div class="bar"><i style="width:${n/a.length*100}%"></i></div></div>`}).join('')}</section>
+ <section class="stack2"><h2>Move your progress</h2><p>${doc?'Your progress is saved to your Claude account.':'Your progress is saved in this browser only.'} Use a backup code to move it to another phone, browser or copy of this page.</p><button class="go alt" id="bc">Copy my backup code</button><label for="code">Paste a backup code</label><textarea id="code" spellcheck="false"></textarea><button class="go alt" id="im">Add that progress here</button><p role="status" id="msg">${esc(note)}</p></section></div>`,'progress');note='';
+ on('#bc',async()=>{const c=btoa(JSON.stringify(S));try{await navigator.clipboard.writeText(c);$('#msg').textContent='Copied. Paste it in the other copy.'}catch{$('#code').value=c;$('#code').select();$('#msg').textContent='Select the code above and copy it.'}});
+ on('#im',()=>{try{const o=JSON.parse(atob($('#code').value.trim()));if(o.v!==1)throw 0;merge(S,o);save();note='Progress added.';prog();$('#msg').scrollIntoView({block:'center'})}catch{$('#msg').textContent='That code did not work. Copy the whole code and try again.'}})};
+
+const route=()=>({labs,progress:prog}[location.hash.slice(1)]||home)();
+addEventListener('hashchange',route);
+$('#nav').onclick=e=>{const a=e.target.closest('a');if(a&&a.hash===location.hash)route()};
+route();
+// Inside Claude, progress also syncs to the viewer's private storage. On GitHub Pages this part does nothing.
+(async()=>{try{if(!window.claude?.use)return;const[db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;const id=await user.id();if(!id)return;
+ const d=db.doc('data/users/'+id+'/progress'),s=await d.get();if(s.metadata?.fromCache)return;if(s.exists)merge(S,s.data());doc=d;save();if($('.path'))home()}catch{}})();
+}
+</script>
+</body>
+</html>
